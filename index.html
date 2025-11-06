@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.tailwindcss.com"></script>
+     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+     <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+      <!-- Contenedor del Chatbot flotante (fijo en la esquina inferior derecha) -->
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-50">
+
+        <!-- 1. Ícono del Chat (Reloj Emoji) -->
+        <button id="chat-icon" class="text-7xl bg-silver-main w-20 h-20 rounded-full flex items-center justify-center shadow-2xl hover:scale-105 transition-transform cursor-pointer border-4 border-gold-accent focus:outline-none" onclick="toggleChat(true)" title="Abrir Chatbot Relojero">
+            ⏱️
+        </button>
+
+        <!-- 2. Ventana del Chatbot -->
+        <div id="chat-window" class="chat-bubble hidden w-80 md:w-96 h-[400px] flex flex-col rounded-xl overflow-hidden shadow-2xl absolute bottom-0 right-0 transform translate-y-full opacity-0 transition-all duration-400 ease-in-out">
+            
+            <!-- Encabezado del Chat -->
+            <header class="bg-silver-main p-4 flex items-center justify-between text-white shadow-lg border-b-4 border-gold-accent">
+                <h2 class="text-xl font-bold flex items-center tracking-wide">
+                    <span class="text-2xl mr-2 text-gold-accent">⚜️</span> Experto en Relojería
+                </h2>
+                <button onclick="toggleChat(false)" class="text-gold-accent hover:text-white transition-colors focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </header>
+
+            <!-- Historial de Mensajes -->
+            <div id="messages-container" class="flex-grow p-4 space-y-4 overflow-y-auto chat-body-bg">
+                <!-- Mensaje de bienvenida -->
+                <div class="flex justify-start">
+                    <div class="bg-white text-[var(--color-charcoal)] p-3 rounded-xl rounded-bl-sm max-w-[85%] shadow-md border-l-4 border-gold-accent">
+                        Bienvenido a tu chatbot de relojería **SASA**. Soy su **Experto en Relojería** virtual. Pregúnteme sobre movimientos, *complicaciones* y la historia de las grandes casas relojeras.
+                    </div>
+                </div>
+                <!-- Los mensajes se insertarán aquí -->
+            </div>
+
+            <!-- Área de Entrada de Texto -->
+            <footer class="p-4 bg-white border-t border-gray-200">
+                <form id="chat-form" class="flex space-x-2">
+                    <input type="text" id="user-input" placeholder="Consulte al experto..." class="flex-grow p-3 border-2 border-silver-main rounded-lg focus:ring-2 focus:ring-gold-accent focus:border-gold-accent transition-all text-sm" autocomplete="off" required>
+                    <button type="submit" class="bg-gold-accent text-white p-3 rounded-lg hover:bg-opacity-90 transition-colors shadow-lg flex items-center justify-center disabled:opacity-50 transform hover:scale-[1.02] active:scale-[0.98]" id="send-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send-horizontal"><path d="m3 3 3 9-3 9 19-9Z"/><path d="M6 12h16"/></svg>
+                    </button>
+                </form>
+                <div id="loading-indicator" class="mt-2 text-center text-sm hidden text-silver-main flex items-center justify-center">
+                    <span class="mr-2 text-gold-accent font-semibold">Calculando la precisión...</span>
+                    <span class="loading-dot w-2 h-2 rounded-full bg-gold-accent mx-[1px]"></span>
+                    <span class="loading-dot w-2 h-2 rounded-full bg-gold-accent mx-[1px]"></span>
+                    <span class="loading-dot w-2 h-2 rounded-full bg-gold-accent mx-[1px]"></span>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="chatbot.js"></script>
+</body>
+</html>

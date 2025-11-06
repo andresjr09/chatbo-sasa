@@ -1,0 +1,46 @@
+/* Definición de colores y fuentes personalizados */
+        :root {
+            --color-silver: #a5a09f;
+            --color-gold: #c1950d;
+            --color-charcoal: #2c2c2c; /* Tono oscuro para elegancia */
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .bg-silver-main {
+            background-color: var(--color-silver);
+        }
+        .text-gold-accent {
+            color: var(--color-gold);
+        }
+        .bg-gold-accent {
+            background-color: var(--color-gold);
+        }
+        .border-gold-accent {
+            border-color: var(--color-gold);
+        }
+        
+        /* Estilo para el fondo del chat (más premium) */
+        .chat-body-bg {
+            background-color: #f7f7f7; /* Fondo sutilmente apagado */
+        }
+
+        /* Estilo para la burbuja de chat flotante */
+        .chat-bubble {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); /* Sombra más profunda */
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Animación de carga */
+        .loading-dot {
+            animation: dot-fading 1.5s infinite ease-in-out both;
+        }
+        .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dot-fading {
+            0%, 80%, 100% { opacity: 0.2; }
+            40% { opacity: 1; }
+        }
